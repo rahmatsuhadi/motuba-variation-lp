@@ -12,7 +12,7 @@ export function SiteHeader() {
         <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-2 text-xs text-on-dark-muted sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
             <span className="font-medium text-on-dark">
-              Aktif buka hari Minggu, hari lain janjian WA
+              Buka setiap Minggu. Hari lain, buat janji via WhatsApp.
             </span>
             <span
               className="hidden text-on-dark-muted/60 sm:inline"
@@ -21,7 +21,7 @@ export function SiteHeader() {
               |
             </span>
             <span className="hidden sm:inline">
-              Srandakan, Bantul (Dekat Jl. Kuwaru &amp; JJLS)
+              Srandakan, Bantul. Sekitar Jl. Kuwaru.
             </span>
           </div>
 

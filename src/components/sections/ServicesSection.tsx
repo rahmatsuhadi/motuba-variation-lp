@@ -1,10 +1,8 @@
-import { ServiceInquiryLink } from "@/components/ui/ServiceInquiryLink";
-import { SERVICES } from "@/data/workshop";
+import { SERVICES, WORKSHOP_PROFILE } from "@/data/workshop";
+import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
 export function ServicesSection() {
-  const coreService = SERVICES.find((service) => service.tier === "core");
-  const bodyServices = SERVICES.filter((service) => service.tier === "body");
-  const pickupService = SERVICES.find((service) => service.tier === "pickup");
+  const whatsappUrl = buildGeneralWhatsAppUrl(WORKSHOP_PROFILE.whatsappE164);
 
   return (
     <section
@@ -13,118 +11,66 @@ export function ServicesSection() {
       className="bg-canvas py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end md:gap-8">
           <h2
             id="layanan-heading"
-            className="font-display text-[clamp(2rem,3.2vw+0.85rem,3rem)] font-bold leading-[1.05] text-ink"
+            className="font-display text-[clamp(2rem,3.2vw+0.85rem,3rem)] font-bold leading-[1.05] text-ink md:col-span-6"
           >
-            Pengerjaan di Garasi
+            Pekerjaan yang bisa dibicarakan
           </h2>
-          <p className="max-w-[52ch] text-sm leading-relaxed text-ink-muted sm:text-base">
-            Mobil tua punya kondisi yang beda-beda tiap unit. Karena itu biaya
-            dan lama pengerjaan dibahas terbuka lewat foto, deskripsi gejala,
-            atau cek langsung di bengkel.
+          <p className="max-w-[52ch] text-sm leading-relaxed text-ink-muted sm:text-base md:col-span-6 md:justify-self-end">
+            Kesesuaian pekerjaan bergantung pada tipe kendaraan, kondisi unit,
+            dan kemampuan bengkel. Konsultasikan dulu sebelum mengatur
+            pemeriksaan.
           </p>
         </div>
 
-        {coreService ? (
-          <article className="mt-8 grid grid-cols-1 gap-6 rounded-[6px] border border-border bg-card p-6 sm:p-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5">
-              <h3 className="font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                {coreService.title}
-              </h3>
-              <p className="mt-3 text-base leading-[1.65] text-ink-muted">
-                {coreService.summary}
-              </p>
-              <div className="mt-5">
-                <ServiceInquiryLink
-                  serviceSlug={coreService.slug}
-                  serviceTitle={coreService.title}
-                  variant="accent"
-                />
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-ink sm:text-base">
-                {coreService.symptomsOrNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-              <p className="mt-5 rounded-[4px] bg-surface px-4 py-3 text-sm leading-relaxed text-ink">
-                <span className="font-semibold">Catatan: </span>
-                {coreService.conditionNote}
-              </p>
-            </div>
-          </article>
-        ) : null}
-
-        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {bodyServices.map((service) => (
+        <div className="mt-9 border-t border-border">
+          {SERVICES.map((service, index) => (
             <article
               key={service.slug}
-              className="flex flex-col justify-between gap-6 rounded-[6px] border border-border bg-card p-6"
+              className="grid grid-cols-1 gap-4 border-b border-border py-6 md:grid-cols-12 md:gap-8 md:py-7"
             >
-              <div>
-                <h3 className="font-display text-2xl font-bold leading-tight text-ink">
+              <div className="md:col-span-4">
+                <p className="font-mono text-xs font-medium text-ink-muted">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
                   {service.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-[1.65] text-ink-muted sm:text-base">
+                <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-ink-muted">
                   {service.summary}
                 </p>
-
-                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink">
-                  {service.symptomsOrNotes.map((note) => (
-                    <li key={note}>{note}</li>
-                  ))}
-                </ul>
-
-                <p className="mt-4 rounded-[4px] bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink">
-                  <span className="font-semibold">Catatan: </span>
-                  {service.conditionNote}
-                </p>
               </div>
-
-              <div>
-                <ServiceInquiryLink
-                  serviceSlug={service.slug}
-                  serviceTitle={service.title}
-                />
-              </div>
+              <ul className="grid grid-cols-1 gap-x-8 gap-y-2 text-sm leading-relaxed text-ink sm:grid-cols-2 md:col-span-8 md:pt-5">
+                {service.services.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.62rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>
 
-        {pickupService ? (
-          <article className="mt-5 grid grid-cols-1 gap-6 rounded-[6px] border border-border bg-surface p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <h3 className="font-display text-2xl font-bold leading-tight text-ink">
-                {pickupService.title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-[1.65] text-ink sm:text-base">
-                {pickupService.summary}
-              </p>
-              <ul className="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-ink-muted">
-                {pickupService.symptomsOrNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="flex flex-col justify-between gap-4 rounded-[4px] border border-border bg-card p-5 lg:col-span-5">
-              <p className="text-sm leading-relaxed text-ink">
-                <span className="font-semibold">Syarat &amp; jadwal: </span>
-                {pickupService.conditionNote}
-              </p>
-              <div>
-                <ServiceInquiryLink
-                  serviceSlug={pickupService.slug}
-                  serviceTitle={pickupService.title}
-                />
-              </div>
-            </div>
-          </article>
-        ) : null}
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[54ch] text-sm leading-relaxed text-ink-muted">
+            Sebutkan tipe dan tahun mobil. Mekanik akan membahas kebutuhan serta
+            jadwal pemeriksaan bersama Anda.
+          </p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-[4px] bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent transition-colors duration-150 hover:bg-accent-hover active:bg-accent-hover sm:w-auto"
+          >
+            Konsultasi layanan via WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   );

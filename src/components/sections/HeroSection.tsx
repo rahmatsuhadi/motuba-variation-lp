@@ -38,14 +38,14 @@ export function HeroSection() {
             id="hero-heading"
             className="font-display text-[clamp(2.5rem,5.2vw+0.9rem,4.35rem)] font-bold leading-[0.98] tracking-[-0.02em] text-on-dark"
           >
-            Bengkel Mobil Tua di Srandakan, Bantul
+            Bengkel Mobil di Srandakan, Bantul
           </h1>
 
           <p className="mt-5 max-w-[50ch] text-[clamp(1rem,0.25vw+0.95rem,1.0625rem)] leading-[1.65] text-on-dark-muted">
-            Bengkel rumahan spesialis motuba dekat Jl. Kuwaru dan JJLS. Melayani
-            servis mesin dan karburator, pengecatan bodi, variasi, hingga jemput
-            unit area sekitar. Paling aktif buka tiap hari Minggu, hari lain
-            fleksibel sesuai janjian WA.
+            Bengkel rumahan yang menangani kebutuhan servis, kelistrikan, bodi,
+            dan variasi sesuai kondisi kendaraan. Konsultasikan langsung lewat
+            WhatsApp. Paling aktif melayani hari Minggu, hari lain dengan
+            perjanjian lebih dulu.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">

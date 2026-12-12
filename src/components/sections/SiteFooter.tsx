@@ -16,9 +16,9 @@ export function SiteFooter() {
             <WorkshopLogo variant="dark" />
           </a>
           <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-on-dark-muted">
-            Bengkel mobil rumahan spesialis mobil tua di Srandakan, Bantul,
-            Yogyakarta (Jogja). Paling aktif buka di hari Minggu dan hari lain
-            sesuai janjian WhatsApp.
+            Bengkel mobil rumahan di Srandakan, Bantul. Konsultasi langsung
+            dengan mekanik untuk membahas kebutuhan perbaikan dan waktu
+            kunjungan.
           </p>
         </div>
 

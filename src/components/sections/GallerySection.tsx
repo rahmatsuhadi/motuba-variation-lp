@@ -1,87 +1,88 @@
 import Image from "next/image";
-import { WorkshopPhotoFrame } from "@/components/ui/WorkshopPhotoFrame";
 import { GALLERY_SLOTS } from "@/data/workshop";
 
 export function GallerySection() {
-  const [featuredWork, ...supportingWorks] = GALLERY_SLOTS;
+  const [featuredWork, clutchWork, carburetorWork, electricalWork] =
+    GALLERY_SLOTS;
 
   return (
     <section
       id="garapan"
       aria-labelledby="garapan-heading"
-      className="border-y border-border bg-surface py-14 sm:py-20 lg:py-24"
+      className="bg-surface py-14 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1160px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end md:gap-8">
           <h2
             id="garapan-heading"
-            className="font-display text-[clamp(2rem,3.2vw+0.85rem,3rem)] font-bold leading-[1.05] text-ink"
+            className="font-display text-[clamp(2rem,3.2vw+0.85rem,3rem)] font-bold leading-[1.05] text-ink md:col-span-7"
           >
-            Garapan di Bengkel
+            Catatan dari ruang kerja
           </h2>
-          <p className="max-w-[52ch] text-sm leading-relaxed text-ink-muted sm:text-base">
-            Foto asli beberapa mobil tua dan komponen yang pernah ditangani
-            langsung di garasi Srandakan.
+          <p className="max-w-[48ch] text-sm leading-relaxed text-ink-muted sm:text-base md:col-span-5">
+            Beberapa pekerjaan yang terdokumentasi di garasi Motuba. Kondisi dan
+            kebutuhan setiap mobil dibicarakan saat pemeriksaan.
           </p>
         </div>
 
         {featuredWork ? (
-          <article className="dark-surface mt-8 grid grid-cols-1 overflow-hidden rounded-[6px] bg-asphalt text-on-dark lg:grid-cols-12">
-            <div className="relative aspect-[16/10] w-full overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[340px]">
+          <figure className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-12 md:gap-8">
+            <div className="relative aspect-[4/3] overflow-hidden bg-asphalt-elevated md:col-span-8 md:aspect-[16/10]">
               <Image
                 src={featuredWork.imageSrc}
                 alt={featuredWork.alt}
                 width={featuredWork.width}
                 height={featuredWork.height}
-                sizes="(max-width: 1023px) 100vw, 660px"
+                sizes="(max-width: 767px) 100vw, 760px"
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
               />
             </div>
-
-            <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-5">
-              <h3 className="font-display text-2xl font-bold leading-tight text-on-dark sm:text-3xl">
+            <figcaption className="flex flex-col justify-end border-t border-border pt-4 md:col-span-4 md:border-t-0 md:border-l md:pl-6 md:pt-0">
+              <p className="text-xs font-semibold text-ink-muted">
+                Pemeriksaan ruang mesin
+              </p>
+              <h3 className="mt-2 font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
                 {featuredWork.carModel}
               </h3>
-              <p className="mt-3 text-sm leading-[1.65] text-on-dark-muted sm:text-base">
+              <p className="mt-3 text-sm leading-[1.7] text-ink-muted sm:text-base">
                 {featuredWork.workSummary}
               </p>
-              <a
-                href="#keluhan"
-                className="mt-6 inline-flex min-h-11 items-center justify-center self-start rounded-[4px] border border-on-dark/45 bg-asphalt-elevated px-4 py-2 text-sm font-semibold text-on-dark transition-colors duration-150 hover:border-on-dark hover:bg-asphalt"
-              >
-                Konsultasi keluhan serupa
-              </a>
-            </div>
-          </article>
+            </figcaption>
+          </figure>
         ) : null}
 
-        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {supportingWorks.map((item) => (
-            <article
-              key={item.carModel}
-              className="flex flex-col overflow-hidden rounded-[6px] border border-border bg-card"
-            >
-              <WorkshopPhotoFrame
-                imageSrc={item.imageSrc}
-                alt={item.alt}
-                aspectRatio="4/3"
-                width={item.width}
-                height={item.height}
-                sizes="(max-width: 767px) 100vw, 360px"
-                objectPosition={item.objectPosition}
-                className="rounded-none"
-              />
-              <div className="p-5">
-                <h3 className="font-display text-xl font-bold leading-snug text-ink">
-                  {item.carModel}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-                  {item.workSummary}
-                </p>
-              </div>
-            </article>
-          ))}
+        <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-8 border-t border-border pt-7 sm:grid-cols-2 lg:grid-cols-3">
+          {[clutchWork, carburetorWork, electricalWork]
+            .filter((item) => item !== undefined)
+            .map((item) => (
+              <figure key={item.carModel} className="min-w-0">
+                <div className="relative aspect-[4/3] overflow-hidden bg-asphalt-elevated">
+                  <Image
+                    src={item.imageSrc}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 360px"
+                    loading="lazy"
+                    style={
+                      item.objectPosition
+                        ? { objectPosition: item.objectPosition }
+                        : undefined
+                    }
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
+                  />
+                </div>
+                <figcaption className="pt-3">
+                  <h3 className="font-display text-2xl font-bold leading-tight text-ink">
+                    {item.carModel}
+                  </h3>
+                  <p className="mt-1.5 max-w-[42ch] text-sm leading-relaxed text-ink-muted">
+                    {item.workSummary}
+                  </p>
+                </figcaption>
+              </figure>
+            ))}
         </div>
       </div>
     </section>

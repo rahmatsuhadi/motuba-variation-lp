@@ -7,16 +7,16 @@ import {
 import { SITE_LAST_MODIFIED, SITE_URL, toAbsoluteUrl } from "@/lib/site";
 
 export const HOME_TITLE =
-  "Bengkel Mobil Tua Srandakan, Bantul | Motuba Variation";
+  "Bengkel Mobil Srandakan, Bantul | Motuba Variation Workshop";
 
 export const HOME_DESCRIPTION =
-  "Bengkel mobil tua (motuba) di Srandakan, Bantul, Yogyakarta. Servis mesin, karburator, cat, variasi, dan jemput unit. Aktif hari Minggu, chat WA dulu.";
+  "Motuba Variation Workshop adalah bengkel mobil di Srandakan, Bantul. Konsultasikan servis mesin, kelistrikan, bodi, dan variasi lewat WhatsApp. Aktif hari Minggu.";
 
 export const OG_IMAGE_PATH = "/images/og-motuba-workshop.jpg";
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
-  "Motuba Variation Workshop, bengkel mobil tua di Srandakan, Bantul, Yogyakarta untuk servis, pengecatan, variasi, dan jemput unit.";
+  "Motuba Variation Workshop, bengkel mobil di Srandakan, Bantul untuk servis, kelistrikan, pengecatan bodi, dan variasi.";
 
 export function getWorkshopImageUrls(): string[] {
   return [
@@ -49,7 +49,7 @@ export function buildHomeStructuredData() {
         },
         image: workshopImages,
         description:
-          "Bengkel mobil rumahan spesialis mobil tua (motuba) di Srandakan, Bantul, Yogyakarta (Jogja) untuk servis, pengecatan, variasi, dan jemput unit area sekitar.",
+          "Bengkel mobil rumahan di Srandakan, Bantul, untuk servis mesin, kelistrikan, pengecatan dan bodi, serta variasi dan modifikasi. Konsultasi dan kunjungan diatur langsung melalui WhatsApp.",
         telephone: `+${WORKSHOP_PROFILE.whatsappE164}`,
         hasMap: WORKSHOP_PROFILE.mapsUrl,
         address: {
@@ -87,17 +87,15 @@ export function buildHomeStructuredData() {
             "@type": "Place",
             name: "Jalur Lintas Selatan (JJLS) Bantul",
           },
-          {
-            "@type": "AdministrativeArea",
-            name: "Daerah Istimewa Yogyakarta",
-          },
         ],
         knowsAbout: [
-          "Servis mobil tua",
-          "Perawatan karburator",
+          "Servis mesin mobil",
+          "Servis karburator",
+          "Sistem injeksi mobil",
+          "Kelistrikan mobil",
           "Pengecatan bodi mobil",
-          "Variasi mobil tua",
-          "Perapian bodi mobil tua",
+          "Variasi dan modifikasi mobil",
+          "Perawatan mobil lawas",
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",

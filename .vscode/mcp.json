@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "external-agent": {
+      "url": "http://127.0.0.1:43562/mcp"
+    }
+  }
+}

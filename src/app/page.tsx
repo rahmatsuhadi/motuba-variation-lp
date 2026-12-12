@@ -4,11 +4,10 @@ import { GallerySection } from "@/components/sections/GallerySection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { LocationSection } from "@/components/sections/LocationSection";
 import { MobileActionBar } from "@/components/sections/MobileActionBar";
-import { QuickInfoStrip } from "@/components/sections/QuickInfoStrip";
-import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { SiteHeader } from "@/components/sections/SiteHeader";
+import { WorkshopIntroduction } from "@/components/sections/WorkshopIntroduction";
 import { WORKSHOP_PROFILE } from "@/data/workshop";
 import {
   buildHomeStructuredData,
@@ -90,11 +89,10 @@ export default function HomePage() {
 
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
-        <QuickInfoStrip />
-        <ServicesSection />
+        <WorkshopIntroduction />
         <GallerySection />
+        <ServicesSection />
         <ConsultationSection />
-        <ReviewsSection />
         <LocationSection />
       </main>
 

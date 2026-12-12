@@ -3,10 +3,8 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { CopyButton } from "@/components/ui/CopyButton";
 import {
-  CONSULTATION_ARRIVAL_OPTIONS,
   CONSULTATION_DAY_OPTIONS,
   CONSULTATION_NEED_OPTIONS,
-  type ConsultationArrival,
   type ConsultationDay,
   type ConsultationNeed,
   SERVICE_SLUG_TO_CONSULTATION,
@@ -32,9 +30,6 @@ export function ConsultationForm() {
   const [need, setNeed] = useState<ConsultationNeed>(
     CONSULTATION_NEED_OPTIONS[0],
   );
-  const [arrival, setArrival] = useState<ConsultationArrival>(
-    CONSULTATION_ARRIVAL_OPTIONS[0],
-  );
   const [plannedDay, setPlannedDay] = useState<ConsultationDay>(
     CONSULTATION_DAY_OPTIONS[0],
   );
@@ -56,15 +51,9 @@ export function ConsultationForm() {
       }
 
       const mapped = SERVICE_SLUG_TO_CONSULTATION[slug];
-      setNeed(mapped.need);
-      if (mapped.arrival) {
-        setArrival(mapped.arrival);
-      }
-
+      setNeed(mapped);
       setPreselectNotice(
-        mapped.arrival
-          ? `Opsi disesuaikan untuk pertanyaan jemput unit. Lengkapi data mobil dan titik lokasi di bawah.`
-          : `Kebutuhan otomatis dipilih ke "${mapped.need}". Lengkapi tipe mobil dan catatan keluhan.`,
+        `Kebutuhan dipilih ke "${mapped}". Lengkapi tipe mobil dan catatan keluhan.`,
       );
 
       requestAnimationFrame(() => {
@@ -88,7 +77,7 @@ export function ConsultationForm() {
     }
     if (notes.trim().length === 0) {
       nextErrors.notes =
-        "Perlu diisi: tuliskan gejala, bagian yang ingin dirapikan, atau lokasi jemput unit.";
+        "Perlu diisi: tuliskan gejala atau bagian yang ingin diperiksa atau dirapikan.";
     }
 
     if (nextErrors.carModel || nextErrors.notes) {
@@ -111,7 +100,6 @@ export function ConsultationForm() {
         customerName,
         carModel,
         need,
-        arrival,
         plannedDay,
         notes,
       },
@@ -178,7 +166,7 @@ export function ConsultationForm() {
             autoComplete="name"
             value={customerName}
             onChange={(event) => setCustomerName(event.target.value)}
-            placeholder="Misal: Pak Budi atau Mas Dani"
+            placeholder="Mas Dani"
             className="mt-1.5 min-h-11 w-full rounded-[4px] border border-ink-muted bg-field px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted"
           />
         </div>
@@ -211,14 +199,14 @@ export function ConsultationForm() {
                 setErrors((prev) => ({ ...prev, carModel: undefined }));
               }
             }}
-            placeholder="Misal: Corolla GL 1984 atau Kijang Super 1992"
+            placeholder="Honda Jazz 2012 atau Toyota Kijang 1992"
             className={`mt-1.5 min-h-11 w-full rounded-[2px] border bg-field px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted ${
               errors.carModel ? "border-2 border-accent" : "border-ink-muted"
             }`}
           />
           <p id="car-model-hint" className="mt-1 text-xs text-ink-muted">
-            Tulis merek, tipe, dan perkiraan tahun agar mekanik langsung paham
-            basis mesin/bodinya.
+            Tulis merek, tipe, dan tahun. Kesesuaian pengerjaan akan dibicarakan
+            setelah kebutuhan dan kondisi mobil dipahami.
           </p>
           {errors.carModel ? (
             <p
@@ -232,7 +220,7 @@ export function ConsultationForm() {
 
         <fieldset>
           <legend className="text-sm font-semibold text-ink">
-            Kebutuhan Utama
+            Layanan yang ditanyakan
           </legend>
           <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {CONSULTATION_NEED_OPTIONS.map((option) => {
@@ -252,37 +240,6 @@ export function ConsultationForm() {
                     value={option}
                     checked={checked}
                     onChange={() => setNeed(option)}
-                    className="h-4 w-4 shrink-0 accent-accent"
-                  />
-                  <span>{option}</span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend className="text-sm font-semibold text-ink">
-            Cara Kedatangan
-          </legend>
-          <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            {CONSULTATION_ARRIVAL_OPTIONS.map((option) => {
-              const checked = arrival === option;
-              return (
-                <label
-                  key={option}
-                  className={`flex min-h-11 items-center gap-2.5 rounded-[4px] border px-3.5 py-2.5 text-sm transition-colors duration-150 ${
-                    checked
-                      ? "border-2 border-ink bg-surface font-semibold text-ink"
-                      : "border-ink-muted bg-field font-medium text-ink hover:border-ink"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="arrival"
-                    value={option}
-                    checked={checked}
-                    onChange={() => setArrival(option)}
                     className="h-4 w-4 shrink-0 accent-accent"
                   />
                   <span>{option}</span>
@@ -349,7 +306,7 @@ export function ConsultationForm() {
                 setErrors((prev) => ({ ...prev, notes: undefined }));
               }
             }}
-            placeholder="Jelaskan keluhan mesin, bagian bodi yang ingin dirapikan, atau patokan lokasi bila tanya jemput unit."
+            placeholder="Jelaskan gejala, bagian yang ingin diperiksa, atau hasil yang diharapkan."
             className={`mt-1.5 w-full rounded-[2px] border bg-field px-3.5 py-2.5 text-base text-ink placeholder:text-ink-muted ${
               errors.notes ? "border-2 border-accent" : "border-ink-muted"
             }`}

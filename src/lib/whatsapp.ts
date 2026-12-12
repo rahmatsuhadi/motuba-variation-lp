@@ -1,14 +1,9 @@
-import type {
-  ConsultationArrival,
-  ConsultationDay,
-  ConsultationNeed,
-} from "@/data/workshop";
+import type { ConsultationDay, ConsultationNeed } from "@/data/workshop";
 
 export interface ConsultationPayload {
   customerName?: string;
   carModel: string;
   need: ConsultationNeed;
-  arrival: ConsultationArrival;
   plannedDay: ConsultationDay;
   notes: string;
 }
@@ -40,7 +35,6 @@ export function formatConsultationMessage(
   lines.push(
     `Mobil & tahun: ${carModel}`,
     `Kebutuhan: ${payload.need}`,
-    `Kedatangan: ${payload.arrival}`,
     `Rencana hari: ${payload.plannedDay}`,
     `Catatan keluhan: ${notes}`,
   );

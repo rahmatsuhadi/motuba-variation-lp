@@ -16,7 +16,6 @@ export interface WorkshopProfile {
   };
   routeLandmark: string;
   scheduleSummary: string;
-  pickupPolicy: string;
 }
 
 export interface NavItem {
@@ -24,24 +23,13 @@ export interface NavItem {
   href: `#${string}`;
 }
 
-export interface QuickInfoItem {
-  icon: "calendar" | "map" | "truck";
-  label: string;
-  value: string;
-  detail: string;
-}
-
-export type ServiceSlug = "servis" | "cat" | "variasi" | "jemput";
-
-export type ServiceTier = "core" | "body" | "pickup";
+export type ServiceSlug = "mesin" | "kelistrikan" | "bodi" | "variasi";
 
 export interface ServiceItem {
   slug: ServiceSlug;
-  tier: ServiceTier;
   title: string;
   summary: string;
-  symptomsOrNotes: string[];
-  conditionNote: string;
+  services: string[];
 }
 
 export interface HeroPhotoConfig {
@@ -88,99 +76,69 @@ export const WORKSHOP_PROFILE: WorkshopProfile = {
     lng: 110.2397199,
   },
   routeLandmark:
-    "Dekat jalur Jl. Kuwaru, pojok ujung desa ambil ke utara masuk ke dalam.",
+    "Di kawasan sekitar Jl. Kuwaru. Hubungi kami melalui WhatsApp jika membutuhkan petunjuk arah.",
   scheduleSummary:
-    "Fleksibel sesuai kesediaan waktu lewat janjian WhatsApp, paling aktif buka di hari Minggu.",
-  pickupPolicy:
-    "Bisa bantu jemput unit selama masih satu daerah dan terjangkau, menyesuaikan kondisi mobil serta jadwal mekanik lewat konfirmasi WhatsApp.",
+    "Buka setiap Minggu. Untuk hari lain, silakan buat janji terlebih dahulu melalui WhatsApp.",
 };
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Layanan", href: "#layanan" },
   { label: "Galeri Garapan", href: "#garapan" },
-  { label: "Cek Keluhan", href: "#keluhan" },
+  { label: "Cara Konsultasi", href: "#keluhan" },
   { label: "Lokasi", href: "#lokasi" },
-];
-
-export const QUICK_INFO_ITEMS: readonly QuickInfoItem[] = [
-  {
-    icon: "calendar",
-    label: "Jadwal buka",
-    value: "Paling aktif tiap hari Minggu",
-    detail:
-      "Hari lain tetap bisa janjian langsung lewat WhatsApp sebelum meluncur.",
-  },
-  {
-    icon: "map",
-    label: "Lokasi bengkel",
-    value: "Srandakan, Bantul",
-    detail:
-      "Dekat jalur Jl. Kuwaru dan Jalur Lintas Selatan (JJLS), pesisir selatan.",
-  },
-  {
-    icon: "truck",
-    label: "Jemput unit",
-    value: "Tersedia untuk area sekitar",
-    detail: "Konfirmasi jarak, kondisi mobil, dan jadwal mekanik via WhatsApp.",
-  },
 ];
 
 export const SERVICES: readonly ServiceItem[] = [
   {
-    slug: "servis",
-    tier: "core",
-    title: "Servis & Perawatan",
-    summary:
-      "Pengecekan mesin, sistem bahan bakar lawas, pengereman, kaki-kaki, dan kelistrikan ringan agar mobil tua tetap nyaman dipakai harian maupun melintas Jalur Lintas Selatan.",
-    symptomsOrNotes: [
-      "Tune up berkala, setel karburator, dan pengecekan pengapian",
-      "Pemeriksaan rem, kopling, serta kaki-kaki sebelum dipakai perjalanan jauh",
-      "Penelusuran kelistrikan dasar seperti lampu, aki, dan pengisian",
+    slug: "mesin",
+    title: "Servis Mesin",
+    summary: "Perawatan rutin dan pemeriksaan gangguan mesin.",
+    services: [
+      "Servis rutin / tune-up",
+      "Servis karburator",
+      "Servis sistem injeksi (EFI)",
+      "Pembersihan throttle body",
+      "Pemeriksaan mesin brebet atau susah hidup",
+      "Penggantian filter oli dan busi",
+      "Penyetelan klep",
+      "Perbaikan sistem pendingin mesin / radiator dan overheat",
     ],
-    conditionNote:
-      "Estimasi pengerjaan dan kebutuhan komponen dibahas transparan setelah cek langsung atau melihat foto serta video keluhan.",
   },
   {
-    slug: "cat",
-    tier: "body",
-    title: "Pengecatan & Perapian",
-    summary:
-      "Pengecatan panel, perapian bagian bodi yang keropos atau kusam, dan penyegaran tampilan luar agar mobil tua kembali sedap dipandang.",
-    symptomsOrNotes: [
-      "Perapian panel bodi penyok ringan, baret, atau karat awal",
-      "Pengecatan ulang per panel maupun penyegaran warna",
-      "Penyelarasan nat pintu, kap, serta dudukan list bodi",
+    slug: "kelistrikan",
+    title: "Kelistrikan Mobil",
+    summary: "Pemeriksaan dan penelusuran gangguan kelistrikan mobil.",
+    services: [
+      "Perbaikan sistem pengapian",
+      "Perbaikan starter dan lampu mobil",
+      "Perbaikan kabel dan instalasi listrik",
+      "Pemeriksaan aki dan sistem pengisian",
+      "Perbaikan sekring, relay, central lock, dan power window",
+      "Troubleshooting kelistrikan",
     ],
-    conditionNote:
-      "Kirim foto bagian bodi dari beberapa sisi lewat WhatsApp agar mekanik bisa memberi gambaran awal sebelum unit dibawa.",
+  },
+  {
+    slug: "bodi",
+    title: "Pengecatan dan Bodi",
+    summary: "Pengecatan panel dan perapian bodi sesuai kondisi unit.",
+    services: [
+      "Cat full body",
+      "Cat sebagian / panel",
+      "Perbaikan penyok ringan",
+      "Pendempulan dan perataan bodi",
+      "Poles bodi mobil",
+    ],
   },
   {
     slug: "variasi",
-    tier: "body",
-    title: "Variasi & Penyesuaian",
-    summary:
-      "Pemasangan aksesori, peremajaan detail eksterior maupun interior ringan, dan penyesuaian tampilan mobil tua mengikuti selera pemilik.",
-    symptomsOrNotes: [
-      "Pemasangan aksesori eksterior, spion, lampu tambahan, dan bumper",
-      "Perapian trim interior ringan serta kelengkapan kabin",
-      "Penyesuaian dudukan atau bracket aksesori lawas",
+    title: "Variasi dan Modifikasi",
+    summary: "Pemasangan aksesori dan penyesuaian tampilan mobil.",
+    services: [
+      "Pemasangan body kit",
+      "Pemasangan aksesori mobil",
+      "Pemasangan lampu variasi dan modifikasi lampu",
+      "Pemasangan audio mobil",
     ],
-    conditionNote:
-      "Sebutkan tipe mobil dan barang variasi yang sudah ada atau masih dicari saat mengirim pesan konsultasi.",
-  },
-  {
-    slug: "jemput",
-    tier: "pickup",
-    title: "Jemput Unit Area Sekitar",
-    summary:
-      "Opsi penjemputan unit untuk area Srandakan, Bantul, dan sekitarnya yang masih terjangkau apabila pemilik belum sempat mengantar atau mobil berisiko disetir langsung.",
-    symptomsOrNotes: [
-      "Melayani area Srandakan, Bantul, dan jangkauan terdekat sekitar JJLS",
-      "Cocok untuk mobil yang mogok di rumah atau bermasalah di rem dan mesin",
-      "Titik lokasi patokan dusun dikirim dulu via WhatsApp",
-    ],
-    conditionNote:
-      "Ketersediaan waktu, jarak tempuh, kondisi mobil (masih bisa jalan atau perlu penanganan khusus), dan penyesuaian biaya disepakati via WhatsApp sebelum mekanik berangkat.",
   },
 ];
 
@@ -197,7 +155,7 @@ export const GALLERY_SLOTS: readonly GallerySlot[] = [
     alt: "Honda Civic Wonder hijau dengan kap mesin terbuka saat pengecekan ruang mesin di garasi Motuba Variation Workshop",
     carModel: "Honda Civic Wonder",
     workSummary:
-      "Pengecekan ruang mesin dan perawatan rutin mobil tua di garasi Motuba Variation.",
+      "Honda Civic Wonder dengan kap terbuka untuk pemeriksaan ruang mesin.",
     width: 1200,
     height: 1200,
     featured: true,
@@ -205,28 +163,26 @@ export const GALLERY_SLOTS: readonly GallerySlot[] = [
   {
     imageSrc: "/images/garapan-ganti-kopling.jpg",
     alt: "Tangan mekanik memegang matahari kopling lama yang aus dengan unit kopling baru di meja bengkel",
-    carModel: "Penggantian Matahari Kopling",
-    workSummary:
-      "Perbandingan komponen matahari kopling lama yang sudah aus dan berkarat dengan unit baru sebelum pemasangan.",
+    carModel: "Pekerjaan Kopling",
+    workSummary: "Komponen kopling lama dan penggantinya sebelum pemasangan.",
     width: 900,
     height: 1200,
     objectPosition: "50% 42%",
   },
   {
     imageSrc: "/images/garapan-mesin-karburator.jpg",
-    alt: "Detail ruang mesin mobil tua karburator dengan tutup klep terbuka saat proses servis",
-    carModel: "Servis Mesin Karburator",
+    alt: "Ruang mesin mobil dengan karburator dan tutup klep terbuka saat pemeriksaan",
+    carModel: "Servis Karburator",
     workSummary:
-      "Pembongkaran tutup klep dan pengecekan karburator serta jalur pengapian mesin mobil tua.",
+      "Pemeriksaan karburator dan ruang mesin dengan tutup klep terbuka.",
     width: 1120,
     height: 840,
   },
   {
     imageSrc: "/images/garapan-kelistrikan-kabel.jpg",
-    alt: "Penelusuran kabel kelistrikan bawah dasbor dan rumah kunci kontak mobil tua di garasi Motuba Variation Workshop",
-    carModel: "Penelusuran Kelistrikan & Kunci Kontak",
-    workSummary:
-      "Pengecekan jalur kabel bawah dasbor, rumah kunci kontak, dan saklar kombinasi mobil tua di garasi Motuba Variation.",
+    alt: "Penelusuran kabel kelistrikan bawah dasbor dan rumah kunci kontak di garasi Motuba Variation Workshop",
+    carModel: "Pemeriksaan Kelistrikan",
+    workSummary: "Penelusuran kabel di bawah dasbor dan area kunci kontak.",
     width: 1120,
     height: 840,
   },
@@ -255,23 +211,17 @@ export const GOOGLE_REVIEWS: readonly GoogleReview[] = [
 ];
 
 export const CONSULTATION_NEED_OPTIONS = [
-  "Servis & Perawatan",
-  "Pengecatan & Perapian",
-  "Variasi & Penyesuaian",
+  "Servis Mesin",
+  "Kelistrikan Mobil",
+  "Pengecatan dan Bodi",
+  "Variasi dan Modifikasi",
   "Belum yakin, mau konsultasi dulu",
 ] as const;
 
 export type ConsultationNeed = (typeof CONSULTATION_NEED_OPTIONS)[number];
 
-export const CONSULTATION_ARRIVAL_OPTIONS = [
-  "Antar sendiri ke bengkel",
-  "Tanya jemput unit (area sekitar)",
-] as const;
-
-export type ConsultationArrival = (typeof CONSULTATION_ARRIVAL_OPTIONS)[number];
-
 export const CONSULTATION_DAY_OPTIONS = [
-  "Hari Minggu (jadwal paling aktif)",
+  "Hari Minggu",
   "Hari lain, janjian dulu via WA",
 ] as const;
 
@@ -279,13 +229,10 @@ export type ConsultationDay = (typeof CONSULTATION_DAY_OPTIONS)[number];
 
 export const SERVICE_SLUG_TO_CONSULTATION: Record<
   ServiceSlug,
-  { need: ConsultationNeed; arrival?: ConsultationArrival }
+  ConsultationNeed
 > = {
-  servis: { need: "Servis & Perawatan" },
-  cat: { need: "Pengecatan & Perapian" },
-  variasi: { need: "Variasi & Penyesuaian" },
-  jemput: {
-    need: "Belum yakin, mau konsultasi dulu",
-    arrival: "Tanya jemput unit (area sekitar)",
-  },
+  mesin: "Servis Mesin",
+  kelistrikan: "Kelistrikan Mobil",
+  bodi: "Pengecatan dan Bodi",
+  variasi: "Variasi dan Modifikasi",
 };
